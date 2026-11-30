@@ -1406,15 +1406,6 @@
         <div class="event-list event-list-vertical">
           <div class="event-item event-item-vertical">
             <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M3 7h13v11H3zM16 11h3l2 3v4h-5z"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/>
-            </svg>
-            <div class="event-label">Salida del autobús · 12:20 h</div>
-            <a class="event-value event-map-link" href="https://www.google.com/maps/search/?api=1&query=Rotonda%20del%20Caf%C3%A9%20Irun%2C%20Letxunborro%20Hiribidea%2091%2C%20Irun" target="_blank" rel="noopener noreferrer">Rotonda del Café Irun (Irun) <span aria-hidden="true">↗</span></a>
-            <div class="event-sub">Pulsa para ver la ubicación en Google Maps</div>
-          </div>
-
-          <div class="event-item event-item-vertical">
-            <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M12 2L4 8v12h16V8l-8-6z"/><path d="M9 20v-6h6v6"/>
             </svg>
             <div class="event-label">Lugar de la celebración</div>
@@ -1480,16 +1471,6 @@
               </div>
               <div class="attendee-selected" id="attendeeSelected" aria-live="polite"></div>
               <div class="attendee-hint">Elige los nombres de la lista. No se pueden añadir nombres que no estén disponibles.</div>
-            </div>
-            <div class="rsvp-field">
-              <label for="busTrip">¿Vas a utilizar el autobús?</label>
-              <select id="busTrip" required>
-                <option value="" selected disabled>Selecciona una opción</option>
-                <option value="Ida">Solo ida</option>
-                <option value="Vuelta">Solo vuelta</option>
-                <option value="Ida y vuelta">Ida y vuelta</option>
-                <option value="No voy a utilizar el autobús">No voy a utilizar el autobús</option>
-              </select>
             </div>
             <div class="rsvp-field">
               <label for="guestNote">Alergias o nota para los novios</label>
@@ -1690,10 +1671,12 @@
 
     /* Selector de asistentes: solo permite elegir nombres de la lista autorizada. */
     const attendeeNames = [
-      'Eduardo', 'Conchi', 'Mikel', 'Itziar', 'Nieves', 'Joselu', 'Joseba', 'Jenni',
-      'Jon B.', 'Sara', 'Maider', 'Gari', 'Peio', 'Marimar B.', 'Josu E.',
-      'Marina', 'Josu', 'Arantxa', 'Patxi', 'Ainhoa', 'Juantxo', 'Pili', 'Jon I.',
-      'Iñaki', 'Inaxio'
+      'Laura', 'Roberto', 'Lucía', 'Valeria', 'Olivia', 'Loli', 'José Antonio',
+      'Maria Jesús', 'Cesar', 'Eva', 'Xuan', 'Iker', 'Cosme', 'Marimar R.',
+      'Fran', 'Raquel', 'Raúl', 'Jose Luís G.', 'Mari Carmen', 'Eduardo',
+      'Conchi', 'Mikel', 'Itziar', 'Nieves', 'Joselu', 'Joseba', 'Jenni',
+      'Jon', 'Sara', 'Maider', 'Gari', 'Peio', 'Marimar B.', 'Josu E.',
+      'Marina', 'Josu'
     ];
     const attendeeInput = document.getElementById('attendeeInput');
     const attendeeSuggestions = document.getElementById('attendeeSuggestions');
@@ -1779,7 +1762,6 @@
       e.preventDefault();
       const attendees = selectedAttendees.slice();
       const note = document.getElementById('guestNote').value.trim();
-      const busTrip = document.getElementById('busTrip').value;
       if (!attendees.length) {
         rsvpStatus.textContent = 'Selecciona al menos un asistente de la lista.';
         return;
@@ -1791,10 +1773,9 @@
         '',
         'Asistentes:',
         attendees.map(function (name) { return '• ' + name; }).join('\n'),
-        'Autobús: ' + busTrip,
         'Alergias / notas:' + (note ? ' ' + note : '')
       ];
-      const whatsappUrl = 'https://wa.me/34648053016?text=' + encodeURIComponent(lines.join('\n'));
+      const whatsappUrl = 'https://wa.me/34645537463?text=' + encodeURIComponent(lines.join('\n'));
       rsvpStatus.textContent = 'Se abrirá WhatsApp con tu confirmación preparada. Pulsa Enviar allí para hacérnosla llegar.';
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
