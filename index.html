@@ -894,6 +894,86 @@
     font: 20px 'Cormorant Garamond', Georgia, serif;
     line-height: 1.1;
   }
+  .bank-details {
+    margin-top: 12px;
+    border: 1px solid rgba(197,163,88,.42);
+    border-radius: 8px;
+    background: rgba(255,255,255,.62);
+    text-align: left;
+    overflow: hidden;
+  }
+  .bank-summary {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    color: var(--sage-dark);
+    font: 500 10px 'Montserrat', Arial, sans-serif;
+    letter-spacing: .13em;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+    border-top: 1px solid rgba(197,163,88,.18);
+    border-bottom: 1px solid rgba(197,163,88,.18);
+  }
+  .bank-summary::-webkit-details-marker { display: none; }
+  .bank-chevron { flex: 0 0 auto; color: var(--gold-dark); font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: none; }
+  .bank-chevron::before { content: '▼'; }
+  .bank-details[open] .bank-chevron::before { content: '▲'; }
+  .bank-details-content { padding: 2px 12px 12px; text-align: center; }
+  .bank-details-content .bank-iban { padding-top: 8px; border-top: 1px solid rgba(197,163,88,.22); }
+  .photo-album-card {
+    margin-top: 12px;
+    padding: 15px 13px 14px;
+    border: 1px solid rgba(122,133,109,.3);
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(244,240,229,.7));
+    text-align: center;
+  }
+  .album-kicker {
+    color: var(--gold-dark);
+    font: 500 8px 'Montserrat', Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .album-title {
+    margin: 5px 0 6px;
+    color: var(--sage-dark);
+    font: 21px 'Cormorant Garamond', Georgia, serif;
+  }
+  .album-copy {
+    margin: 0 0 11px;
+    color: var(--ink);
+    font: 13px/1.45 'Cormorant Garamond', Georgia, serif;
+  }
+  .album-camera-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 12px 2px;
+    color: var(--sage-dark);
+    text-decoration: none;
+    transition: transform .2s ease;
+  }
+  .album-camera-link:active { transform: scale(.97); }
+  .album-camera { width: 82px; height: 62px; overflow: visible; }
+  .album-camera-caption {
+    color: var(--sage-dark);
+    font: 500 9px 'Montserrat', Arial, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .bank-thanks {
+    margin-top: 9px;
+    text-align: center;
+  }
   @media (max-width: 360px) {
     .contact-grid { gap: 6px; }
     .contact-number { font-size: 10px; }
@@ -1359,8 +1439,28 @@
           </div>
           <div class="bank-card">
             <div class="bank-note bank-message">Vuestra presencia es nuestro mejor regalo. Si aún así deseas tener un detalle</div>
-            <div class="bank-iban">ES48 3035 0014 6901 4010 6057</div>
-            <div class="bank-note">Gracias por acompañarnos en este día tan especial</div>
+            <details class="bank-details">
+              <summary class="bank-summary">Cuenta bancaria <span class="bank-chevron" aria-hidden="true"></span></summary>
+              <div class="bank-details-content">
+                <div class="bank-iban">ES48 3035 0014 6901 4010 6057</div>
+              </div>
+            </details>
+            <div class="bank-note bank-thanks">Gracias por acompañarnos en este día tan especial</div>
+          </div>
+          <div class="photo-album-card">
+            <div class="album-kicker">Nuestros recuerdos</div>
+            <div class="album-title">Compartamos las fotografías</div>
+            <p class="album-copy">Ayúdanos a guardar todos los recuerdos de este día. Sube aquí tus fotografías y disfruta también de las de los demás invitados.</p>
+            <a class="album-camera-link" href="https://photos.app.goo.gl/GQyUh48aaU2JXQxn8" target="_blank" rel="noopener noreferrer" aria-label="Abrir el álbum compartido de Google Fotos">
+              <svg class="album-camera" viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M17 20.5h13l5.5-8h25l5.5 8h13A7 7 0 0 1 86 27.5v31A7 7 0 0 1 79 65.5H17a7 7 0 0 1-7-7v-31a7 7 0 0 1 7-7Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                <circle cx="48" cy="42" r="15" stroke="currentColor" stroke-width="2.1"/>
+                <circle cx="48" cy="42" r="9" stroke="#B99A62" stroke-width="1.8"/>
+                <path d="M72 30h5" stroke="#B99A62" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M40 7.5h16" stroke="#B99A62" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="album-camera-caption">Pulsa aquí para compartir vuestras fotos</span>
+            </a>
           </div>
         </section>
 
