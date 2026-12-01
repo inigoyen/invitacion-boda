@@ -1226,6 +1226,71 @@
       max-height: 82svh;
     }
   }
+/* Línea temporal: icono, eje con hitos y descripción */
+  .day-timeline { margin: 30px auto 28px; max-width: 430px; padding: 0 8px; color: var(--sage-dark); display:flex; flex-direction:column; align-items:center; }
+  .day-timeline-heading { width:100%; margin: 0 0 19px; text-align:center; color:var(--gold-dark); font:500 10px 'Montserrat',Arial,sans-serif; letter-spacing:.19em; text-transform:uppercase; }
+  .day-timeline-list { position:relative; width:fit-content; max-width:100%; list-style:none; margin:0 auto; padding:0; }
+  .day-timeline-list::before { content:""; position:absolute; left:80px; top:15px; bottom:15px; width:1px; background:linear-gradient(to bottom,rgba(197,163,88,.18),rgba(197,163,88,.82) 15%,rgba(197,163,88,.82) 85%,rgba(197,163,88,.18)); }
+  .day-timeline-item { position:relative; display:grid; grid-template-columns:54px 24px max-content; width:max-content; max-width:100%; align-items:center; column-gap:12px; min-height:72px; padding:5px 2px; }
+  .day-timeline-symbol { display:flex; align-items:center; justify-content:center; width:54px; height:54px; color:#b99a62; }
+  .day-timeline-symbol svg { width:52px; height:52px; display:block; }
+  .day-timeline-marker { z-index:1; justify-self:center; width:7px; height:7px; border-radius:50%; background:#b99a62; box-shadow:0 0 0 3px #fffdf8; }
+  .day-timeline-copy { display:flex; width:max-content; min-width:max-content; align-items:baseline; flex-wrap:nowrap; column-gap:9px; row-gap:1px; }
+  .day-timeline-name { font:500 16px 'Cormorant Garamond',Georgia,serif; letter-spacing:.025em; color:var(--sage-dark); }
+  .day-timeline-time { white-space:nowrap; color:var(--gold-dark); font:500 9px 'Montserrat',Arial,sans-serif; letter-spacing:.08em; }
+  @media (max-width:380px) { .day-timeline-item{grid-template-columns:44px 20px minmax(0,1fr);column-gap:9px;min-height:64px}.day-timeline-list::before{left:63px}.day-timeline-symbol{width:44px;height:44px}.day-timeline-symbol svg{width:42px;height:42px}.day-timeline-name{font-size:15px}.day-timeline-time{font-size:8px} }
+
+
+  /* Ajustes finales de títulos y botón de confirmación */
+  .day-timeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 19px;
+    color: var(--gold-dark);
+    font: 500 9px 'Montserrat', Arial, sans-serif;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .day-timeline-heading::before,
+  .day-timeline-heading::after {
+    content: "";
+    flex: 1;
+    min-width: 12px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(197,163,88,.7));
+  }
+  .day-timeline-heading::after { transform: scaleX(-1); }
+
+  .rsvp-btn {
+    display: block;
+    min-width: 230px;
+    margin: 18px auto 0;
+    padding: 14px 26px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #626c57 0%, #4b5543 100%);
+    color: #fffdf8;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    box-shadow: 0 5px 14px rgba(84,93,74,.22);
+  }
+  .rsvp-btn:hover {
+    background: linear-gradient(135deg, #707b64 0%, #545d4a 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(84,93,74,.27);
+  }
+  .rsvp-btn:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 3px;
+  }
+
 </style>
 </head>
 <body>
@@ -1406,6 +1471,15 @@
         <div class="event-list event-list-vertical">
           <div class="event-item event-item-vertical">
             <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 7h13v11H3zM16 11h3l2 3v4h-5z"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/>
+            </svg>
+            <div class="event-label">Salida del autobús · 12:20 h</div>
+            <a class="event-value event-map-link" href="https://www.google.com/maps/search/?api=1&query=Rotonda%20del%20Caf%C3%A9%20Irun%2C%20Letxunborro%20Hiribidea%2091%2C%20Irun" target="_blank" rel="noopener noreferrer">Rotonda del Café Irun (Irun) <span aria-hidden="true">↗</span></a>
+            <div class="event-sub">Pulsa para ver la ubicación en Google Maps</div>
+          </div>
+
+          <div class="event-item event-item-vertical">
+            <svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M12 2L4 8v12h16V8l-8-6z"/><path d="M9 20v-6h6v6"/>
             </svg>
             <div class="event-label">Lugar de la celebración</div>
@@ -1413,6 +1487,19 @@
             <div class="event-sub">Pulsa para ver la ubicación en Google Maps</div>
           </div>
         </div>
+
+<section class="day-timeline" aria-label="Programa de la celebración">
+          <h2 class="day-timeline-heading">Así viviremos nuestro día</h2>
+          <ol class="day-timeline-list">
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h13l-2 13a6 6 0 0 1-12 0L4 6h3Z"/><path d="M13 25v12m-6 0h12M28 6h13l-2 13a6 6 0 0 1-12 0L25 6h3Z"/><path d="M34 25v12m-6 0h12M18 10l5 5m7-5-5 5"/><path d="m21 4 3-3 3 3m-4 9 2 2 2-2"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><time class="day-timeline-time">13:20 h</time><span class="day-timeline-name">Bienvenida</span></span></li>
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="13" r="5.2"/><circle cx="15" cy="13" r="5.2"/><path d="m7 4 2-2 2 2m2 0 2-2 2 2"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><time class="day-timeline-time">13:30 h</time><span class="day-timeline-name">Ceremonia</span></span></li>
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9-8-9Z"/><path d="M12 13v7m-4 1h8M16 4l3-2"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><span class="day-timeline-name">Cocktail</span></span></li>
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/><path d="M3 4v7m-2-7v4m4-4v4m-2-1v13m18-16v16m0-16c-2 2-2 5 0 7"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><span class="day-timeline-name">Banquete</span></span></li>
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7a15 15 0 1 0 15 15A15 15 0 0 0 24 7Z"/><path d="M11 16h26M9 22h30M11 29h26M17 10c-3 8-3 20 0 26m14-26c3 8 3 20 0 26M24 7v30"/><path d="m24 2 0 3M5 8l3 2M43 8l-3 2M4 35l4-2m36 2-4-2"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><span class="day-timeline-name">Fiesta</span></span></li>
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="26" rx="19" ry="13"/><ellipse cx="24" cy="26" rx="13" ry="8"/><path d="M7 8v11m-4-11v7m8-7v7M7 15v25m34-32v25m0-25c-5 4-5 9 0 12"/><path d="M17 22c2-3 12-3 14 0m-14 8c2 3 12 3 14 0"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><span class="day-timeline-name">Recena</span></span></li>
+<li class="day-timeline-item"><span class="day-timeline-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32l4 10v10H4V27l4-10Z"/><path d="M12 17l4-8h16l4 8M7 27h34M11 34h5m16 0h5M9 37v4m30-4v4"/><path d="M16 9h16M20 17v10m8-10v10"/><path d="M4 37c-5 0-5 4-2 7m42-7c5 0 5 4 2 7M2 44h5m34 0h5"/><path d="m2 38-1 5m45-5 1 5"/></svg></span><span class="day-timeline-marker" aria-hidden="true"></span><span class="day-timeline-copy"><time class="day-timeline-time">23:00 h</time><span class="day-timeline-name">Fin de fiesta</span></span></li>
+</ol>
+        </section>
 
         <section class="wedding-contact-panel" aria-label="Contacto y detalles especiales">
           <div class="detail-divider"><span>Estamos a vuestra disposición</span></div>
@@ -1471,6 +1558,16 @@
               </div>
               <div class="attendee-selected" id="attendeeSelected" aria-live="polite"></div>
               <div class="attendee-hint">Elige los nombres de la lista. No se pueden añadir nombres que no estén disponibles.</div>
+            </div>
+            <div class="rsvp-field">
+              <label for="busTrip">¿Vas a utilizar el autobús?</label>
+              <select id="busTrip" required>
+                <option value="" selected disabled>Selecciona una opción</option>
+                <option value="Ida">Solo ida</option>
+                <option value="Vuelta">Solo vuelta</option>
+                <option value="Ida y vuelta">Ida y vuelta</option>
+                <option value="No voy a utilizar el autobús">No voy a utilizar el autobús</option>
+              </select>
             </div>
             <div class="rsvp-field">
               <label for="guestNote">Alergias o nota para los novios</label>
@@ -1671,9 +1768,10 @@
 
     /* Selector de asistentes: solo permite elegir nombres de la lista autorizada. */
     const attendeeNames = [
-      'Laura', 'Roberto', 'Lucía', 'Valeria', 'Olivia', 'Loli', 'José Antonio',
-      'Maria Jesús', 'Cesar', 'Eva', 'Xuan', 'Iker', 'Cosme', 'Marimar R.',
-      'Fran', 'Raquel', 'Raúl', 'Jose Luís G.', 'Mari Carmen'
+      'Eduardo', 'Conchi', 'Mikel', 'Itziar', 'Nieves', 'Joselu', 'Joseba', 'Jenni',
+      'Jon B.', 'Sara', 'Maider', 'Gari', 'Peio', 'Marimar B.', 'Josu E.',
+      'Marina', 'Josu', 'Arantxa', 'Patxi', 'Ainhoa', 'Juantxo', 'Pili', 'Jon I.',
+      'Iñaki', 'Inaxio'
     ];
     const attendeeInput = document.getElementById('attendeeInput');
     const attendeeSuggestions = document.getElementById('attendeeSuggestions');
@@ -1759,6 +1857,7 @@
       e.preventDefault();
       const attendees = selectedAttendees.slice();
       const note = document.getElementById('guestNote').value.trim();
+      const busTrip = document.getElementById('busTrip').value;
       if (!attendees.length) {
         rsvpStatus.textContent = 'Selecciona al menos un asistente de la lista.';
         return;
@@ -1770,9 +1869,10 @@
         '',
         'Asistentes:',
         attendees.map(function (name) { return '• ' + name; }).join('\n'),
+        'Autobús: ' + busTrip,
         'Alergias / notas:' + (note ? ' ' + note : '')
       ];
-      const whatsappUrl = 'https://wa.me/34645537463?text=' + encodeURIComponent(lines.join('\n'));
+      const whatsappUrl = 'https://wa.me/34648053016?text=' + encodeURIComponent(lines.join('\n'));
       rsvpStatus.textContent = 'Se abrirá WhatsApp con tu confirmación preparada. Pulsa Enviar allí para hacérnosla llegar.';
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
